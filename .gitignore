@@ -1,0 +1,8 @@
+# MATLAB editor and local runs
+*.asv
+*.m~
+/quick/
+/slprj/
+/codegen/
+.DS_Store
+Thumbs.db
