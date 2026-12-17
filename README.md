@@ -71,7 +71,9 @@ Equation (21) shares two independent slot noises across Alamouti outputs. Within
 
 A separate check at 30 dB and α = 0.25 illustrates the two effects. Replacing only the interference with independent Gaussian noise reduced SER from **0.0202 to 0.0170**. Assuming perfect precoding for the intended streams then reduced it to **0.0048**, accounting for most of the gap in this test.
 
-**Why do the published curves look closer?** At a = 0.95, the two private streams share 0.05P equally. Equation (11) counts only the other user’s stream, so this repository uses `P_d = 0.025P`. The published approximation used `0.05P`, doubling the interference variance. This raised the predicted SER and partly offset the effect of assuming perfect precoding. The full RSMA curves agree within Monte Carlo variation.
+**A bug in the original simulation code affected only the Gaussian approximation curves in Figure 5(b).** At a = 0.95, the two private streams each receive 0.025P. When computing the interference variance, the original code mistakenly used their combined power, 0.05P. Equation (11) counts only the other user’s private stream, so this repository uses `P_d = 0.025P`.
+
+The bug doubled the interference variance and raised the predicted SER. This partly offset the effect of assuming perfect precoding, making the published approximation look closer to the full RSMA simulation. The bug did not affect the full RSMA curves, which agree with the reproduction within Monte Carlo variation.
 
 ### [8(a)](figures/figure08.pdf) · RSMA power allocation
 
