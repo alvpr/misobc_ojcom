@@ -50,7 +50,7 @@ Across the eight SNRs from 6 to 20 dB in 2 dB steps, each cell shows which schem
 | Comparison | Published paper | This repository |
 | --- | --- | --- |
 | 3(b) · BER | ST-RSMA by 0.2–0.6 pp | ST-OT by 1.0–2.7 pp |
-| 8(a) · RSMA SER, α = 0.25 | Adaptive allocation by 0.8–6.8 pp | Fixed allocation by 0.8–3.1 pp |
+| 8(a) · RSMA SER, α = 0.25, 6–20 dB | Adaptive allocation by 0.8–6.8 pp | Fixed allocation by 0.8–3.1 pp |
 | 9(a) · NOMA SER, user 1 | Perfect CSIT by 2.0–6.0 pp | Imperfect CSIT (α = 0.5) by 2.9–8.1 pp |
 
 ### [3(b)](figures/figure03.pdf) · Bit labeling
@@ -75,7 +75,7 @@ Equation (11) counts only the other user’s private stream as interference. At 
 
 Section III fixes the channel variance at one for both schemes. With independent estimation error of variance `v = P^(−α)`, the estimate must have variance `1 − v`. Using a unit-variance estimate for adaptive allocation alone would give it extra channel power, `1 + v`. This closely reproduces the published curve, although the original cause remains uncertain.
 
-**What changes in the plot?** At α = 0.25, adaptive allocation has lower SER in the paper. With equal channel power, fixed allocation has lower SER here. The adaptive rule maximizes estimated sum rate, so it need not minimize SER. The two versions of Figure 8(a) look almost identical because the adaptive curve moves up by only about 2% of the logarithmic axis height.
+**What changes in the plot?** At α = 0.25, the published plot favors adaptive allocation from 0 to 20 dB. The curves nearly coincide at 22 dB and cross between 22 and 24 dB. In the reproduction, fixed allocation already has lower SER throughout the 6–20 dB range in the table. **From 24 to 40 dB, both plots favor fixed allocation.** The plots look very similar overall. From 6 to 20 dB, the reproduced adaptive curve sits about 2% of the logarithmic axis height above the published curve.
 
 ### [9(a)](figures/figure09.pdf) · NOMA, user 1
 
