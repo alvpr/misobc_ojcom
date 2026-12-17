@@ -48,7 +48,9 @@ For example, to study a different **adaptive RSMA power search** in Figure 6, ed
 
 Both sets of curves show the same main trends. For example, in [Figure 3(a)](figures/figure03.pdf), ST-RSMA has the lowest SER of the three proposed schemes, followed by ST-NOMA and ST-OT throughout 6–20 dB. The absolute rates shift, but this comparison holds.
 
-Some closely spaced curves change order. In [Figure 3(b)](figures/figure03.pdf), the paper describes the BERs as nearly identical. The published plot gives ST-RSMA a slight advantage over ST-OT, while the curves in this repository favor ST-OT. Two other comparisons change for specific CSIT settings in Figures 8(a) and 9(a). The details below identify the affected curves and quantify the differences.
+**Figures 8(a) and 9(a) look very similar to the published plots.** From 6 to 20 dB, the adaptive RSMA curve (α = 0.25) in 8(a) moves up by about 2% of the plot height. The user 1 NOMA curve (α = 0.5) in 9(a) moves down by about 2–3% of the plot height. Both SER axes span four orders of magnitude, from 1 to 0.0001. These small vertical shifts can reverse the order of nearby curves. These percentages measure vertical distance on the logarithmic axis. Relative changes in SER can be larger.
+
+In [Figure 3(b)](figures/figure03.pdf), the paper describes the BERs as nearly identical. The published plot gives ST-RSMA a slight advantage over ST-OT, while the curves in this repository favor ST-OT. The details below identify the affected curves and quantify the differences.
 
 On the logarithmic error-rate axes, the curves in Figures 5(a), 6, 7, 8(b), 9(b) and 10 generally overlap or track each other closely. Even in Figure 5(b), the discrete-interference results agree within Monte Carlo variation. The visible difference there is in the Gaussian approximation.
 
@@ -84,15 +86,15 @@ The earlier approximation used both streams’ combined 0.05P. At α = 0.25, the
 
 ### [8(a)](figures/figure08.pdf) · RSMA power allocation
 
-Section III fixes the channel variance. Assuming independent estimate and error, the scripts keep their variances summing to one for both allocations.
+Let `v = P^(−α)` be the error variance per channel coefficient, with P in linear units. Section III fixes the total variance at one. With independent estimate and error, both allocations therefore use `(1 − v) + v = 1`.
 
-Adding error to a unit-variance estimate only for adaptive allocation closely reproduced the published plot. This historical explanation remains unconfirmed.
+Giving only the adaptive scheme a unit-variance estimate yields `1 + v` after adding the error. This gives it extra channel power and closely reproduces the published curve. The historical cause is unconfirmed. With equal channel power, fixed allocation can win because the adaptive rule maximizes estimated sum rate, which need not minimize SER.
 
 ### [9(a)](figures/figure09.pdf) · NOMA, user 1
 
-Section III assumes perfect CSIR. The transmitter uses the estimate and the signal passes through the realized channel.
+Both streams share a unit beam w. The channel `h = ĥ + e` combines estimate ĥ and error e. The earlier routine used only `ĥᴴw`. This repository uses the realized gain `g = ĥᴴw + eᴴw`, which the receiver knows under perfect CSIR. Averaging over the independent error gives `E[|g|² given ĥ, w] = |ĥᴴw|² + σ₁² P^(−α)`.
 
-The earlier routine propagated the signal through the estimate alone, which reproduced the ordering in the published paper.
+The omitted term contributes power to the same superposed signal. The beam balances two users, so perfect CSIT need not minimize user 1’s SER. The observed reversal is specific to this comparison. The mean received power alone does not determine SER.
 
 ## Implementation assumptions
 
