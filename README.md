@@ -41,24 +41,11 @@ For example, to study a different **adaptive RSMA power search** in Figure 6, ed
 
 ## How closely do the plots agree?
 
-**The reproduced figures closely follow the published curves overall.**
+**The reproduced figures closely follow the published curves overall.** The curves in Figures 5(a), 6, 7, 8(b), 9(b) and 10 generally overlap or track each other closely. Figures 8(a) and 9(a) look almost identical to their published counterparts. The difference becomes apparent when you check which of two nearby curves lies lower.
 
-- **Published paper** refers to the original plots in the article linked above. We read the plotted values from the figure files supplied with the manuscript.
-- **This repository** refers to the new Monte Carlo results in [results.mat](figures/results.mat). All figure links open the [reproduced figures](figures).
+The **published paper** column uses values from the manuscript’s figure files. **This repository** uses the [saved Monte Carlo results](figures/results.mat). Figure links open the reproduced plots.
 
-Both sets of curves show the same main trends. For example, in [Figure 3(a)](figures/figure03.pdf), ST-RSMA has the lowest SER of the three proposed schemes, followed by ST-NOMA and ST-OT throughout 6–20 dB. The absolute rates shift, but this comparison holds.
-
-**Figures 8(a) and 9(a) look very similar to the published plots.** From 6 to 20 dB, the adaptive RSMA curve (α = 0.25) in 8(a) moves up by about 2% of the plot height. The user 1 NOMA curve (α = 0.5) in 9(a) moves down by about 2–3% of the plot height. Both SER axes span four orders of magnitude, from 1 to 0.0001. These small vertical shifts can reverse the order of nearby curves. These percentages measure vertical distance on the logarithmic axis. Relative changes in SER can be larger.
-
-In [Figure 3(b)](figures/figure03.pdf), the paper describes the BERs as nearly identical. The published plot gives ST-RSMA a slight advantage over ST-OT, while the curves in this repository favor ST-OT. The details below identify the affected curves and quantify the differences.
-
-On the logarithmic error-rate axes, the curves in Figures 5(a), 6, 7, 8(b), 9(b) and 10 generally overlap or track each other closely. Even in Figure 5(b), the discrete-interference results agree within Monte Carlo variation. The visible difference there is in the Gaussian approximation.
-
-### Curve-by-curve comparison
-
-**Percentage points (pp)** measure the absolute difference between two error rates at the same SNR. For example, BERs of 0.10 (10%) and 0.08 (8%) differ by 0.02, or **2 percentage points**. We calculate these differences on the linear scale even though the plots use a logarithmic axis.
-
-Each cell shows which option has the lower error rate and by how much. The ranges give the smallest and largest gaps across eight SNRs from 6 to 20 dB in 2 dB steps. Repeat tests confirmed the ordering in this repository.
+Across the eight SNRs from 6 to 20 dB in 2 dB steps, each cell shows which scheme has the lower error rate and the range of its advantage. **Percentage points (pp)** measure absolute differences on the linear scale. For example, BERs of 0.10 and 0.08 differ by 2 pp.
 
 | Comparison | Published paper | This repository |
 | --- | --- | --- |
@@ -68,33 +55,35 @@ Each cell shows which option has the lower error rate and by how much. The range
 
 ### [3(b)](figures/figure03.pdf) · Bit labeling
 
-Section VIII-A (p. 8435) states, “For BER results, independent Gray coding is applied to each source constellation.” [The detector](private/spaceTime.m) applies reflected Gray coding separately to each PAM and each QAM axis. The paper mentions joint Gray labeling only as a possible improvement.
+Section VIII-A (p. 8435) states, “For BER results, independent Gray coding is applied to each source constellation.” [The detector](private/spaceTime.m) applies Gray coding to each PAM and each QAM axis separately. Changing the labels changes how many bits a symbol error costs, while leaving SER unchanged.
 
-The earlier PAM routine produced natural binary labels. The original QAM mapping is uncertain. Switching labels reversed the BER ordering under both noise models. Relabeling alone leaves SER unchanged.
+**What changes in the plot?** The paper describes nearly identical BERs, with ST-RSMA slightly below ST-OT in the plot. Here ST-OT lies below ST-RSMA. Natural binary labels reproduce the published ordering. The original PAM code used those labels, but the original QAM mapping is uncertain.
 
 ### [3](figures/figure03.pdf), [4](figures/figure04.pdf), [8(a)](figures/figure08.pdf) and [9(a)](figures/figure09.pdf) · Two-antenna ST noise
 
-Equation (21) shares two independent slot noises across Alamouti outputs. The scripts sample the equivalent combined noise for a single decision.
+Equation (21) shares two independent slot noises across Alamouti outputs. Within each output, their contributions have combined variance `|h₁|² + |h₂|²` before normalization. Using the same sample twice within one output gives `|h₁ + h₂|²`, which depends on the relative channel phases.
 
-Earlier routines used one sample twice within one output. Before normalization this gives conditional variance `abs(h1+h2)^2` instead of `abs(h1)^2 + abs(h2)^2`. For example, in 3(a), ST-OT SER is 3.7–8.1 pp higher in this repository than in the published paper. Changing noise alone did not reverse the 3(b) comparison.
+**What changes in the plot?** In 3(a), ST-OT SER is 3.7–8.1 pp higher here. Both plots still show the lowest SER for ST-RSMA, followed by ST-NOMA and ST-OT. Changing the noise alone did not reverse the BER ordering in 3(b).
 
 ### [5(b)](figures/figure05.pdf) · RSMA interference
 
-Equation (11) uses the interfering stream’s power. At a = 0.95, one of two equal private streams contributes 0.025P.
+Equation (11) counts only the other user’s private stream as interference. At a = 0.95, the two private streams share 0.05P equally, so the Gaussian approximation uses `0.05P / 2 = 0.025P`.
 
-The earlier approximation used both streams’ combined 0.05P. At α = 0.25, the Gaussian approximation gives 1.0–3.8 pp lower SER in this repository than in the published paper. The discrete-interference curves agree within sampling variation.
+**What changes in the plot?** At α = 0.25, the reproduced approximation lies 1.0–3.8 pp below the published approximation in SER. The discrete-interference curves agree within Monte Carlo variation.
 
 ### [8(a)](figures/figure08.pdf) · RSMA power allocation
 
-Let `v = P^(−α)` be the error variance per channel coefficient, with P in linear units. Section III fixes the total variance at one. With independent estimate and error, both allocations therefore use `(1 − v) + v = 1`.
+Section III fixes the channel variance at one for both schemes. With independent estimation error of variance `v = P^(−α)`, the estimate must have variance `1 − v`. Using a unit-variance estimate for adaptive allocation alone would give it extra channel power, `1 + v`. This closely reproduces the published curve, although the original cause remains uncertain.
 
-Giving only the adaptive scheme a unit-variance estimate yields `1 + v` after adding the error. This gives it extra channel power and closely reproduces the published curve. The historical cause is unconfirmed. With equal channel power, fixed allocation can win because the adaptive rule maximizes estimated sum rate, which need not minimize SER.
+**What changes in the plot?** At α = 0.25, adaptive allocation has lower SER in the paper. With equal channel power, fixed allocation has lower SER here. The adaptive rule maximizes estimated sum rate, so it need not minimize SER. The two versions of Figure 8(a) look almost identical because the adaptive curve moves up by only about 2% of the logarithmic axis height.
 
 ### [9(a)](figures/figure09.pdf) · NOMA, user 1
 
 Both streams share a unit beam w. The channel `h = ĥ + e` combines estimate ĥ and error e. The earlier routine used only `ĥᴴw`. This repository uses the realized gain `g = ĥᴴw + eᴴw`, which the receiver knows under perfect CSIR. Averaging over the independent error gives `E[|g|² given ĥ, w] = |ĥᴴw|² + σ₁² P^(−α)`.
 
-The omitted term contributes power to the same superposed signal. The beam balances two users, so perfect CSIT need not minimize user 1’s SER. The observed reversal is specific to this comparison. The mean received power alone does not determine SER.
+**What changes in the plot?** From 6 to 20 dB, the published plot shows lower SER for user 1 with perfect CSIT. With the full channel gain, the α = 0.5 curve moves below the perfect-CSIT curve in this repository. The two versions of Figure 9(a) still look almost identical. The α = 0.5 curve moves down by only about 2–3% of the logarithmic axis height.
+
+In both 8(a) and 9(a), the vertical axis spans four orders of magnitude, from 1 to 0.0001. The percentages above describe the distance between the published and reproduced curves on the page. The table reports the actual error-rate gaps between schemes within each plot.
 
 ## Implementation assumptions
 
