@@ -1,8 +1,12 @@
-# Finite-constellation MISO broadcast channels with imperfect CSIT
+# Finite-Constellation MISO Broadcast Channels with Imperfect CSIT
 
 ## Please cite this paper
 
 > Á. Pendás-Recondo, J. Alberto López-Fernández and R. González Ayestarán, "On the MISO Broadcast Channel With Finite Constellations and Imperfect CSIT: Rate-Splitting, SDMA, NOMA, and Space-Time Block Coding," in *IEEE Open Journal of the Communications Society*, vol. 6, pp. 8422-8441, 2025, doi: [10.1109/OJCOMS.2025.3614772](https://doi.org/10.1109/OJCOMS.2025.3614772).
+
+## A little bit of Context
+I published this paper in the last year of my PhD, 2025. I should have updated the code right away, but I was writing my dissertation and did not take the time to polish everything into something presentable. A year later, and with a little (much) help from Codex, I got back to it, and this is the result. Along the way, some bugs were detected, meaning that the paper text (which is taken as the authoritative reference) and the code used to produce the paper figures had minor discrepancies. Fortunately, although some figures are slightly affected, none of the important conclusions drawn from them have changed. This file includes a detailed report, and the updated figures are available directly in this repo.
+
 
 ## Using the MATLAB models
 
